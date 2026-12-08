@@ -1,21 +1,3 @@
-// Theme toggle. The initial theme is set inline in <head> to avoid a flash.
-const root = document.documentElement;
-const themeToggle = document.querySelector('.theme-toggle');
-
-themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    if (next === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-    } else {
-        root.removeAttribute('data-theme');
-    }
-    try {
-        localStorage.setItem('theme', next);
-    } catch (e) {
-        // Storage unavailable: the choice just lasts for this visit.
-    }
-});
-
 // Mobile menu
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.getElementById('site-nav');
@@ -52,3 +34,7 @@ if ('IntersectionObserver' in window) {
         if (section) observer.observe(section);
     });
 }
+
+// Footer year
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
